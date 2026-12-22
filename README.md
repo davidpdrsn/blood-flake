@@ -1,0 +1,52 @@
+# blood-flake
+
+The prebuilt [Blood](https://blood-lang.org/) compiler as a Nix dev shell. Entering the shell also links the agent skill of the same Blood version to `.agents/skills/blood`.
+
+It supports Macs with Apple silicon and needs the Xcode Command Line Tools.
+
+## Use it in a project
+
+Add these to the project's `.gitignore`:
+
+```
+.agents/skills/blood
+.blood/
+.direnv/
+```
+
+### Without a flake
+
+Put this in `.envrc`, then run `direnv allow`:
+
+```
+use flake "git+ssh://git@github.com/davidpdrsn/blood-flake"
+```
+
+### In the project's own flake
+
+`inputsFrom` brings both Blood and the skill:
+
+```nix
+{
+  inputs.blood.url = "git+ssh://git@github.com/davidpdrsn/blood-flake";
+
+  outputs =
+    { blood, ... }:
+    let
+      system = "aarch64-darwin";
+      pkgs = blood.inputs.nixpkgs.legacyPackages.${system};
+    in
+    {
+      devShells.${system}.default = pkgs.mkShellNoCC {
+        inputsFrom = [ blood.devShells.${system}.default ];
+        packages = [ pkgs.just ];
+      };
+    };
+}
+```
+
+`nix flake update blood` gets the newest version from this repo. The compiler alone is `blood.packages.${system}.default`.
+
+## Update Blood
+
+Change `version` and `sha256` in `flake.nix`. The hash is in `SHA256SUMS.txt` of the [release](https://github.com/anomalyco/blood/releases).
