@@ -51,4 +51,6 @@ use flake "git+ssh://git@github.com/davidpdrsn/blood-flake"
 
 ## Update Blood
 
-Change `version` and `sha256` in `flake.nix`. The hash is in `SHA256SUMS.txt` of the [release](https://github.com/anomalyco/blood/releases).
+This flake is updated daily to the latest Blood release.
+
+To update it by hand, change `version` and `sha256` in `flake.nix`. The hash is in `SHA256SUMS.txt` of the [release](https://github.com/anomalyco/blood/releases).
