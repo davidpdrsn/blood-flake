@@ -1,6 +1,8 @@
 # blood-flake
 
-The prebuilt [Blood](https://blood-lang.org/) compiler as a Nix dev shell. Entering the shell also links the agent skill of the same Blood version to `.agents/skills/blood`.
+The prebuilt [Blood](https://blood-lang.org/) compiler as a Nix derivation.
+
+It comes with a dev shell that has the compiler and links the agent skill of the same Blood version to `.agents/skills/blood`.
 
 It supports Macs with Apple silicon and needs the Xcode Command Line Tools.
 
