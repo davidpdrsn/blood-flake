@@ -24,7 +24,7 @@ Add these to the project's `.gitignore`:
 Put this in `.envrc`, then run `direnv allow`:
 
 ```
-use flake "git+ssh://git@github.com/davidpdrsn/blood-flake"
+use flake "github:davidpdrsn/blood-flake"
 ```
 
 ### In the project's own flake
@@ -33,7 +33,7 @@ use flake "git+ssh://git@github.com/davidpdrsn/blood-flake"
 
 ```nix
 {
-  inputs.blood.url = "git+ssh://git@github.com/davidpdrsn/blood-flake";
+  inputs.blood.url = "github:davidpdrsn/blood-flake";
 
   outputs =
     { blood, ... }:
@@ -57,3 +57,7 @@ use flake "git+ssh://git@github.com/davidpdrsn/blood-flake"
 This flake is updated daily to the latest Blood release.
 
 To update it by hand, change `version` and each `sha256` in `flake.nix`. The hashes are in `SHA256SUMS.txt` of the [release](https://github.com/anomalyco/blood/releases).
+
+## License
+
+The flake is under the [MIT license](LICENSE). Blood itself has its own license.
