@@ -57,7 +57,3 @@ use flake "github:davidpdrsn/blood-flake"
 This flake is updated daily to the latest Blood release.
 
 To update it by hand, change `version` and each `sha256` in `flake.nix`. The hashes are in `SHA256SUMS.txt` of the [release](https://github.com/anomalyco/blood/releases).
-
-## License
-
-The flake is under the [MIT license](LICENSE). Blood itself has its own license.
