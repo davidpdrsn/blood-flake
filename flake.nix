@@ -8,18 +8,18 @@
     let
       inherit (nixpkgs) lib;
 
-      version = "0.0.19";
+      version = "0.0.22";
 
       # The release archive for each system. The hashes are from SHA256SUMS.txt
       # in the same release.
       archives = {
         aarch64-darwin = {
           platform = "macos-arm64";
-          sha256 = "7cbb55dae59d7224e2d1fb1c6a204a4d360105c258f7a8a0e463637ced922128";
+          sha256 = "c25990eff1787df0a1be04a66173f5f46c32d0c9c90766ec3b28a70d6f17d5c4";
         };
         x86_64-linux = {
           platform = "linux-x86_64";
-          sha256 = "1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8";
+          sha256 = "f2189452575967f00d754e8a9c67dc6a915f9d8e8110b65514dcf52547e20b7b";
         };
       };
 
