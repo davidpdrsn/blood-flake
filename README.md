@@ -6,7 +6,7 @@ It comes with a dev shell that has the compiler and links the agent skill of the
 
 It supports:
 
-- Macs with Apple silicon. They need the Xcode Command Line Tools.
+- Macs with Apple silicon. They need the Xcode Command Line Tools with Apple Clang 17 or newer.
 - x86-64 Linux with an Intel Haswell or AMD Zen CPU or newer. The dev shell brings Clang and lld. NixOS also needs `programs.nix-ld.enable = true`, because Blood's standard library refuses a patched compiler.
 
 ## Use it in a project
